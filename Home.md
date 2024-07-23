@@ -7,6 +7,8 @@ There are multiple ways to take control of system audio on MacOS, but the most s
 
 
 
+***
+
 On top of that, they are essentially all based on the existing Apple audio driver skeleton [NullAudio](https://developer.apple.com/documentation/coreaudio/creating_an_audio_server_driver_plug-in), written in C. [Blackhole](https://github.com/ExistentialAudio/BlackHole) is written in C, other drivers are written in C++, and [eqMac](https://github.com/bitgapp/eqMac) is written in Swift. eqMac has by far the best user experience for taking control of system audio, and Swift is a modern language that is more readable and flexible than C. Because of that, we will be using Swift to develop the audio driver, and will be referencing eqMac's implementation for ideas and avenues to take in the process of development.
 
 Every modern virtual audio device is based on the [AudioServerPlugIn](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface) interface that Apple provides to allow developers to create audio drivers for MacOS. It contains properties and operations such as [CreateDevice](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1584020-createdevice), [GetPropertyData](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1584016-getpropertydata), and [StartIO](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1583972-startio). 
