@@ -1,6 +1,4 @@
-## Roadmap for developing the CabinSystemAudio driver for MacOS.
-
-### Background
+# Background
 There are multiple ways to take control of system audio on MacOS, but the most supported and popular one is by creating a virtual audio device. Blackhole, eqMac, Soundsource, and more industry standards utilize this method. From the user's perspective, after installation, a device will be present in Audio Midi Setup. This happens after the ".driver" bundle is placed into the "/Library/Audio/Plug-Ins/HAL/" directory.
 
 <img width="798" alt="Screenshot 2024-07-23 at 3 50 20 PM" src="https://github.com/user-attachments/assets/3001f225-82ac-4b1d-90be-f31fe4d75a4e">
