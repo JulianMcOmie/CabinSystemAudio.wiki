@@ -3,6 +3,8 @@ There are multiple ways to take control of system audio on MacOS, but the most s
 
 <img width="798" alt="Screenshot 2024-07-23 at 3 50 20 PM" src="https://github.com/user-attachments/assets/3001f225-82ac-4b1d-90be-f31fe4d75a4e">
 
+Using the new device as sound output will start routing all system audio to the device. Our goal will be to use the device as input to the plug in host, which will then output the modified audio stream to headphones or speakers.
+
 ***
 
 ### AudioServerPlugIn
