@@ -6,4 +6,21 @@ There are a few settings and configurations to be set in Xcode to develop an Aud
 
 Used the AudioServerPlugIn type UUID and generated a UUID for the CabinEQ_Create factory function to connect to the host through the AudioServerPlugIn interface.
 
-# 
+# Build Settings
+
+## Installation Directory
+
+<img width="692" alt="image" src="https://github.com/user-attachments/assets/0ab83611-c385-47a7-b260-8704081cd27e">
+
+## Packaging
+
+<img width="569" alt="image" src="https://github.com/user-attachments/assets/68e8ca5a-0adc-44bc-a883-3b13d6e36d6f">
+
+## Signing
+
+<img width="552" alt="image" src="https://github.com/user-attachments/assets/edb05dc8-366f-48d8-b6ba-d68e4efa9e7c">
+
+## Sandboxing
+
+<img width="494" alt="image" src="https://github.com/user-attachments/assets/02f51aa4-2dfe-4a5e-8e3c-b1afc2866893">
+
