@@ -28,3 +28,15 @@ Notice the .driver extension, and the link to the Info.plist file.
 
 Very important to allow the phase script to automatically install the driver at /Library/Audio/Plug-Ins/HAL/ when running the project.
 
+# Build Phases
+
+## Sources
+
+<img width="1670" alt="image" src="https://github.com/user-attachments/assets/d172b193-7b15-4055-9991-9fbecab71185">
+
+## Phase Script
+
+<img width="1502" alt="image" src="https://github.com/user-attachments/assets/934c4e74-bae3-4613-93c2-2dca80250dda">
+
+This automatically installs the driver at /Library/Audio/Plug-Ins/HAL/
+
