@@ -40,3 +40,5 @@ Very important to allow the phase script to automatically install the driver at 
 
 This automatically installs the driver at /Library/Audio/Plug-Ins/HAL/
 
+You need to create an askpass script at ~/askpass.sh that simply echos your local computer password so that the sudo command can be run.
+
