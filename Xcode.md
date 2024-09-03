@@ -16,7 +16,7 @@ Used the AudioServerPlugIn type UUID and generated a UUID for the CabinEQ_Create
 
 <img width="569" alt="image" src="https://github.com/user-attachments/assets/68e8ca5a-0adc-44bc-a883-3b13d6e36d6f">
 
-Notice the .driver extension, and the link to the Info.plist file.
+Notice the .driver extension, and the path to the Info.plist file.
 
 ## Signing
 
