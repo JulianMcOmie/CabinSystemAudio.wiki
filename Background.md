@@ -10,8 +10,7 @@ Using the new device as sound output will start routing all system audio to the 
 
 ***
 
-Most of the industry implementations for virtual audio devices are based on the existing audio driver skeleton the Apple provides to developers - [NullAudio](https://developer.apple.com/documentation/coreaudio/creating_an_audio_server_driver_plug-in), written in C. [Blackhole](https://github.com/ExistentialAudio/BlackHole) is written in C, [Proxy Audio Device](https://github.com/briankendall/proxy-audio-device) is written in C++, and [eqMac](https://github.com/bitgapp/eqMac) is written in Swift. eqMac has by far the best user experience for taking control of system audio, and Swift is a modern language that is more readable and flexible than C. Because of that, we will be using Swift to develop the audio driver, and will be referencing eqMac's implementation for ideas and avenues to take in the process of development.
-
+Most of the industry implementations for virtual audio devices are based on the existing audio driver skeleton the Apple provides to developers - [NullAudio](https://developer.apple.com/documentation/coreaudio/creating_an_audio_server_driver_plug-in), written in C. [Blackhole](https://github.com/ExistentialAudio/BlackHole) is written in C, [Proxy Audio Device](https://github.com/briankendall/proxy-audio-device) is written in C++, and [eqMac](https://github.com/bitgapp/eqMac) is written in Swift.
 
 ***
 
