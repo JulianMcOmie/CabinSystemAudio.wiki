@@ -1,6 +1,4 @@
-# Background
-
-## Virtual Audio Devices
+# Virtual Audio Devices
 There are multiple ways to take control of system audio on MacOS, but the most supported and popular one is by creating a virtual audio device. This is a userspace driver created by Apple to be used in place of the existing kernel extension pattern that older audio drivers such as Soundflower implemented. Blackhole, eqMac, Sonarworks, and more industry standards utilize this method of creating a virtual audio device. From the user's perspective, after installation, a device will be present in Audio Midi Setup. This happens after the ".driver" bundle is placed into the "/Library/Audio/Plug-Ins/HAL/" directory.
 
 <img width="798" alt="Screenshot 2024-07-23 at 3 50 20 PM" src="https://github.com/user-attachments/assets/3001f225-82ac-4b1d-90be-f31fe4d75a4e">
@@ -14,14 +12,14 @@ Most of the industry implementations for virtual audio devices are based on the 
 
 ***
 
-## AudioServerPlugIn
+# AudioServerPlugIn
 Every modern virtual audio device is based on the [AudioServerPlugIn](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface) interface that Apple provides to allow developers to create audio drivers for MacOS. It contains properties and operations such as [CreateDevice](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1584020-createdevice), [GetPropertyData](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1584016-getpropertydata), and [StartIO](https://developer.apple.com/documentation/coreaudio/audioserverplugindriverinterface/1583972-startio). It allows developers to create callback functions that the core audio HAL calls when prompted, and the development system is based on Microsoft's [Component Object Model](https://learn.microsoft.com/en-us/windows/win32/com/component-object-model--com--portal) (COM). 
 
 
 
 Most of the industry implementations for virtual audio devices are based on the existing audio driver skeleton the Apple provides to developers - [NullAudio](https://developer.apple.com/documentation/coreaudio/creating_an_audio_server_driver_plug-in), written in C. [Blackhole](https://github.com/ExistentialAudio/BlackHole) is written in C, other drivers are written in C++, and [eqMac](https://github.com/bitgapp/eqMac) is written in Swift.
 
-### Object model
+## Object model
 
 Typical AudioServer Plug-In consists of the following components:
 
@@ -39,11 +37,11 @@ Each audio object has the following characteristics:
 * it has a set of properties that can be read and written
 * in case of some objects, it has some additional operations (e.g. device has I/O operations)
 
-### Sandboxing
+## Sandboxing
 
 AudioServer plugin operates in its own [sandboxed process](https://developer.apple.com/library/archive/qa/qa1811/_index.html) separate from the system daemon.
 
-### Instance Properties of an AudioServerPlugIn
+## Instance Properties of an AudioServerPlugIn
 
 AbortDeviceConfigurationChange - Stops an ongoing device configuration change.
 
@@ -92,7 +90,7 @@ WillDoIOOperation - Indicates whether an I/O operation will be performed.
 
 ***
 
-## Audio HAL (Core Audio)
+# Audio HAL (Core Audio)
 The Audio Hardware Abstraction Layer (HAL) is the layer of the OS X audio system that acts as an intermediary between the I/O Kit drivers controlling audio hardware and the programs and frameworks in user space that are clients of the hardware. More specifically, the Audio HAL is the standardized device interface for the I/O Kit’s Audio family. It is implemented in the Core Audio framework (CoreAudio.framework) and presents both C-language and Java APIs. In the Audio HAL, all audio data is in 32-bit floating point format.
 
 The API of the Audio HAL includes three main abstractions: audio hardware, audio device, and audio stream.
@@ -109,7 +107,7 @@ Just as important as the property APIs is the callback prototype ([AudioDeviceIO
 
 ***
 
-## Development
+# Development
 eqMac has by far the best user experience for taking control of system audio, and Swift is a modern language that is more readable and flexible than C. Because of that, our end goal will be to use Swift to develop the audio driver, and will be referencing eqMac's implementation for ideas and avenues to take in the process of development. eqMac consulted with Max Heim, developer of [Pancake](https://github.com/0bmxa/Pancake), to develop the driver in Swift. However, eqMac went private while the driver was buggy. From their README -
 
 <img width="1040" alt="image" src="https://github.com/user-attachments/assets/f24200ef-aea1-4a9b-8282-0a0a0edc308e">
