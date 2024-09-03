@@ -21,6 +21,75 @@ Every modern virtual audio device is based on the [AudioServerPlugIn](https://de
 
 Most of the industry implementations for virtual audio devices are based on the existing audio driver skeleton the Apple provides to developers - [NullAudio](https://developer.apple.com/documentation/coreaudio/creating_an_audio_server_driver_plug-in), written in C. [Blackhole](https://github.com/ExistentialAudio/BlackHole) is written in C, other drivers are written in C++, and [eqMac](https://github.com/bitgapp/eqMac) is written in Swift.
 
+### Object model
+
+Typical AudioServer Plug-In consists of the following components:
+
+* Factory function, which name is defined in Info.plist, and which should return the function table of the driver.
+* Driver, which consists of the audio object tree and the function pointers table with operations on objects.
+* Audio object tree, consisting of objects such as plugin, device, stream, etc., organized in a tree with the plugin object in the root.
+
+The Audio Server invokes the factory function to obtain the function pointer table of the driver and then issues operations on driver's audio objects.
+
+Each audio object has the following characteristics:
+
+* it has a numeric identifier, unique within a driver
+* it belongs to one of the predefined audio object classes, also identified by numeric identifiers
+* it has a list of owned audio objects (e.g. plugin owns devices, device owns streams, etc.)
+* it has a set of properties that can be read and written
+* in case of some objects, it has some additional operations (e.g. device has I/O operations)
+
+### Sandboxing
+
+AudioServer plugin operates in its own [sandboxed process](https://developer.apple.com/library/archive/qa/qa1811/_index.html) separate from the system daemon.
+
+### Instance Properties of an AudioServerPlugIn
+
+AbortDeviceConfigurationChange - Stops an ongoing device configuration change.
+
+AddDeviceClient - Adds a client to the device, allowing it to interact with the plugin.
+
+AddRef - Increases the reference count for the plugin instance, used for managing the lifecycle.
+
+BeginIOOperation - Starts an I/O operation on the device.
+
+CreateDevice - Creates a new virtual audio device.
+
+DestroyDevice - Destroys an existing virtual audio device.
+
+DoIOOperation - Performs the actual I/O operation.
+
+EndIOOperation - Ends an I/O operation on the device.
+
+GetPropertyData - Retrieves the value of a specified property.
+
+GetPropertyDataSize - Gets the size of the data for a specified property.
+
+GetZeroTimeStamp - Gets the zero timestamp for synchronization purposes.
+
+HasProperty - Checks if the device has the specified property.
+
+Initialize - Initializes the plugin instance.
+
+IsPropertySettable - Checks if a specified property can be set.
+
+PerformDeviceConfigurationChange - Executes a device configuration change.
+
+QueryInterface - Retrieves pointers to the supported interfaces on an object.
+
+Release - Decreases the reference count for the plugin instance.
+
+RemoveDeviceClient - Removes a client from the device.
+
+SetPropertyData - Sets the value of a specified property.
+
+StartIO - Starts I/O operations on the device.
+
+StopIO - Stops I/O operations on the device.
+
+WillDoIOOperation - Indicates whether an I/O operation will be performed.
+
+
 ***
 
 ### Audio HAL (Core Audio)
