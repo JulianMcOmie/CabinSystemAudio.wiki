@@ -1,3 +1,5 @@
+Goal: Create an AudioServerPlugIn user-space audio driver for MacOS that shows up as a virtual audio device in Audio Midi Setup and can be set to sound output to route system audio to another application.
+
 # Virtual Audio Devices
 There are multiple ways to take control of system audio on MacOS, but the most supported and popular one is by creating a virtual audio device. This is a userspace driver created by Apple to be used in place of the existing kernel extension pattern that older audio drivers such as Soundflower implemented. Blackhole, eqMac, Sonarworks, and more industry standards utilize this method of creating a virtual audio device. From the user's perspective, after installation, a device will be present in Audio Midi Setup. This happens after the ".driver" bundle is placed into the "/Library/Audio/Plug-Ins/HAL/" directory.
 
